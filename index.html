@@ -1,631 +1,84 @@
----
-layout: default
----
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css"
-    integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"
-/>
-
-<style>
-    /* ===== Global ===== */
-    .pagewrapper div {
-        line-height: 1.5;
-    }
-
-    /* ===== Scrollbar ===== */
-    ::-webkit-scrollbar { width: 12px; height: 12px; }
-    ::-webkit-scrollbar-thumb { background: var(--brand-color); border-radius: 5px; }
-
-    /* ===== Section Titles ===== */
-    .section-title {
-        margin-top: 40px;
-        margin-bottom: 16px;
-    }
-    .section-title span {
-        border-left: 4px solid var(--brand-color, #7F77DD);
-        padding-left: 12px;
-    }
-
-    /* ===== Recruitment Box ===== */
-    .highlight-box {
-        background-color: #E9DFEF;
-        padding: 16px 20px;
-        border-radius: 8px;
-        margin: 24px 0;
-        line-height: 1.8;
-    }
-
-    /* ===== Research Directions ===== */
-    .research-directions {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin: 20px 0;
-    }
-    .direction-card {
-        border-left: 4px solid #ccc;
-        padding: 16px 20px;
-        border-radius: 0 8px 8px 0;
-        background: #fafafa;
-        line-height: 2;
-    }
-    .direction-card.minimize {
-        border-left-color: #E24B4A;
-        background: #FEF6F6;
-    }
-    .direction-card.maximize {
-        border-left-color: #378ADD;
-        background: #F4F9FE;
-    }
-    .direction-card.dynamics {
-        border-left-color: #7F77DD;
-        background: #F8F7FE;
-    }
-    .direction-card-title {
-        font-size: 1.05em;
-        font-weight: 700;
-        margin-bottom: 6px;
-        color: #333;
-    }
-    .direction-card.minimize .direction-card-title { color: #A32D2D; }
-    .direction-card.maximize .direction-card-title { color: #185FA5; }
-    .direction-card.dynamics .direction-card-title { color: #534AB7; }
-
-    .publist-direction {
-        margin: 4px 0;
-        font-size: 0.95em;
-    }
-
-    /* ===== News Timeline ===== */
-    .news-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    .news-item {
-        display: flex;
-        gap: 12px;
-        padding: 8px 0;
-        border-bottom: 1px solid #f0f0f0;
-        align-items: baseline;
-    }
-    .news-item:last-child { border-bottom: none; }
-    .news-date {
-        display: inline-block;
-        background: #f0eef8;
-        color: #534AB7;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 2px 10px;
-        border-radius: 12px;
-        white-space: nowrap;
-        min-width: 70px;
-        text-align: center;
-        flex-shrink: 0;
-    }
-    .news-content {
-        font-size: 0.95em;
-        line-height: 1.6;
-    }
-    .award-highlight {
-        color: #D84C19;
-        font-weight: bold;
-    }
-
-    /* ===== Collapsible Sections ===== */
-    .collapsible-items .hidden-item {
-        display: none;
-    }
-    .collapsible-items.expanded .hidden-item {
-        display: flex;
-    }
-    .collapsible-items.expanded .hidden-item-block {
-        display: list-item;
-    }
-    .toggle-btn {
-        display: inline-block;
-        margin-top: 10px;
-        padding: 6px 126px;
-        font-size: 13px;
-        color: #534AB7;
-        background: #C5BFDF;
-        border: none;
-        border-radius: 16px;
-        cursor: pointer;
-        font-weight: 600;
-    }
-    .toggle-btn:hover {
-        background: #e4e0f4;
-    }
-
-    /* ===== Awards List ===== */
-    .awards-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    .award-item {
-        padding: 6px 0;
-        border-bottom: 1px solid #f5f5f5;
-        font-size: 0.95em;
-        line-height: 1.6;
-    }
-    .award-item:last-child { border-bottom: none; }
-
-    /* ===== Services List ===== */
-    .services-group-title {
-        font-size: 0.95em;
-        font-weight: 700;
-        color: #555;
-        margin: 16px 0 6px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid #eee;
-    }
-    .services-group-title:first-child { margin-top: 0; }
-    .service-item {
-        padding: 4px 0;
-        font-size: 0.93em;
-        line-height: 1.6;
-    }
-
-    /* ===== Social Links Bar ===== */
-    .social-bar {
-        text-align: center;
-        padding: 8px 0;
-    }
-    .cl-item {
-        margin: 0 8px;
-    }
-
-    /* ===== Bio Quote ===== */
-    .bio-quote {
-        text-align: center;
-        margin: 16px 0;
-        padding: 12px 24px;
-        background: #f9f8fc;
-        border-radius: 8px;
-        border: 1px solid #e8e6f0;
-    }
-</style>
-
-
-<div class="wrapper">
-
-    <div class="top">
-        <div class="about-col-1">
-            <img
-            class="user-picture"
-            src="/assets/images/profile.png"
-            alt="Hua Shen" >
-        </div>
-        <div class="about-col-2">
-            <h2><a class="post-name style="font-family: Times New Roman">Hua Shen (<span class="kaiti style="font-size: 100px;">申华</span>)</a></h2>
-            <div>Tenure-Track Assistant Professor</div>
-            <div>Computer Science, <b style="color: #4B0079;">NYU Shanghai</b></div>
-            <div>Computer Science Department, <b style="color: #440078;">New York University</b></div>
-            <div>Adjunct Associate Professor, <b style="color: #A50026;">East China Normal University</b></div>
-            <div>
-                {% include _icons/email.html username=' huashen@nyu.edu' %}
-            </div>
-        </div>
-    </div>
-
-
-    <div class="homemain social-bar">
-        <br>
-        <span class="cl-item">
-            {% include _icons/scholar.html username=' zFjlv1sAAAAJ&hl=en' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-        <span class="cl-item">
-            {% include _icons/github.html username='Codes' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-        <span class="cl-item">
-            {% include _icons/twitter.html username=' Twitter' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-        <span class="cl-item">
-            {% include _icons/linkedin.html username='Linkedin' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-        <span class="cl-item">
-            {% include _icons/instagram.html username='Instagram' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-        <span class="cl-item">
-            {% include _icons/file.html username='CV' %} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        </span>
-    </div>
-
-
-    <div class="homemain">
-
-    <br>
-
-    <div class="short-bio">
-        <!-- I am a tenure-track assistant professor of <a class="post-link" href="https://cs.shanghai.nyu.edu/faculty" target="_blank">Computer Science at NYU Shanghai</a>, jointly affiliated with the <a class="post-link" href="https://cs.nyu.edu/home/index.html" target="_blank">Computer Science Department</a> at <a class="post-link" href="https://www.nyu.edu/" target="_blank">New York University</a>. 
-        I am serving on the AI & Innovation Advisory Committee in NYU Shanghai, leading the Interdisciplinary AI Research subcommittee.
-        I have been honored to receive four Shanghai talent awards, including <a class="post-link" href="" target="_blank">Shanghai Pearl Elite Talent</a>, <a class="post-link" href="" target="_blank"> Pujiang Talent</a>, <a class="post-link" href="" target="_blank"> Magnolia Talent</a>, and <a class="post-link" href="" target="_blank"> Oriental Talent</a> Awards. -->
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hua Shen · 申华 | NYU Shanghai</title><link rel="stylesheet" href="style.css?v=138"><link rel="stylesheet" href="lifecycle.css?v=168"><script defer src="home-cycle.js?v=167"></script><body><header><div class="wrap bar"><div class="identity"><a class="brand" href="index.html"><b>Hua Shen</b><i></i><span class="name-cn" lang="zh-CN">申华</span></a><a id="language" href="zh.html" lang="zh-CN" aria-label="切换至中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>中文</a></div><nav class="personal"><a href="index.html" aria-current="page">Home</a><a href="publications.html">Publications</a><a href="teaching.html">Courses &amp; Tutorials</a><a href="index.html#honors">Service &amp; Honors</a><a href="/src/lab.html">BiAlign Lab</a><a href="https://bialign.org/" target="_blank" rel="noopener noreferrer">BiAlign Series</a></nav></div></header><main><div class="hero wrap"><div class="intro">
+ <h1>Hua Shen <em><span class="name-cn" lang="zh-CN">申华</span></em></h1>
+ <dl class="appointments">
+ <dt>Tenure-Track Assistant Professor<span class="discipline">of Computer Science</span></dt>
+ <dd><a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai;</a><span class="affiliation"><a href="https://courant.nyu.edu/dynamic/" target="_blank" rel="noopener noreferrer">New York University</a></span></dd>
+ <dt>Adjunct Associate Professor</dt><dd><a href="https://dase.ecnu.edu.cn/" target="_blank" rel="noopener noreferrer">East China Normal University</a></dd>
+ <dt>Director</dt><dd><a href="/src/lab.html">BiAlign Lab</a></dd>
+ <dt>Founder</dt><dd><a href="https://bialign.org/" target="_blank" rel="noopener noreferrer">BiAlign Series</a></dd>
+ </dl>
+ <p class="pitch">I study <strong class="bialign-name">Bidirectional <span class="alignment-pair"><span class="human">Human</span>–<span class="ai">AI</span></span> Alignment (BiAlign)</strong>: How can AI learn what matters to humans, and how does AI shape the way humans think and act?</p>
+ <div class="actions"><div class="explore-links"><a class="btn" href="/src/lab.html" target="_blank" rel="noopener noreferrer">Explore BiAlign Lab <span aria-hidden="true">↗</span></a><a class="btn" href="https://bialign.org/" target="_blank" rel="noopener noreferrer">Explore BiAlign Series <span aria-hidden="true">↗</span></a></div></div>
+ <div class="contact"><a class="scholar" href="https://scholar.google.com/citations?user=zFjlv1sAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="mailto:huashen@nyu.edu" title="huashen@nyu.edu">Email</a><a class="" href="https://github.com/huashen218" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a class="" href="https://www.linkedin.com/in/hua-shen/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="" href="https://twitter.com/huashen218" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a><a class="cv" href="https://hua-shen.org/assets/files/Hua_Shen_CV.pdf" target="_blank" rel="noopener noreferrer">CV <span aria-hidden="true">↗</span></a></div></div>
+ <div class="portrait"><svg viewBox="0 0 500 420" fill="none" aria-hidden="true"><ellipse cx="250" cy="210" rx="187" ry="181" transform="rotate(-33.0 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="191" ry="174" transform="rotate(-31.6 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="195" ry="167" transform="rotate(-30.2 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="199" ry="160" transform="rotate(-28.8 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="203" ry="153" transform="rotate(-27.4 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="207" ry="146" transform="rotate(-26.0 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="211" ry="139" transform="rotate(-24.6 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="215" ry="132" transform="rotate(-23.200000000000003 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="219" ry="125" transform="rotate(-21.8 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="223" ry="118" transform="rotate(-20.4 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="227" ry="111" transform="rotate(-19.0 250 210)" stroke="#8262b6" stroke-opacity=".29"/><ellipse cx="250" cy="210" rx="231" ry="104" transform="rotate(-17.6 250 210)" stroke="#8262b6" stroke-opacity=".29"/><circle cx="250" cy="210" r="204" stroke="#6a509a" stroke-dasharray="1 7" stroke-width="2"/><circle cx="89" cy="85" r="9" fill="#eb893d"/><circle cx="429" cy="306" r="7" fill="#583695"/></svg><img src="assets/profile.webp" alt="Hua Shen · 申华"></div></div><div class="band"><div class="honors-strip"><div class="honor-items"><a class="" href="https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights/" target="_blank" rel="noopener noreferrer"><strong>New Faculty Highlights</strong><small>AAAI 2027</small> <span aria-hidden="true">↗</span></a><div><strong>Excellent Young Scientists<br>Fund (Overseas)</strong><small>NSFC 2027</small></div><a class="" href="https://arxiv.org/abs/2509.10830" target="_blank" rel="noopener noreferrer"><strong>Best Paper Honorable Mention</strong><small>CHI 2026</small> <span aria-hidden="true">↗</span></a><a class="" href="https://arxiv.org/abs/2501.15463" target="_blank" rel="noopener noreferrer"><strong>Outstanding Paper Award</strong><small>EMNLP 2025</small> <span aria-hidden="true">↗</span></a></div><a class="all-honors" href="#honors">View All Honors →</a></div></div><div class="wrap quick"><div class="refs"><a href="#research">Research Overview</a><a href="#lifecycle">Research Lifecycle</a><a href="#initiative">BiAlign Series Overview</a><a href="#news">News</a><a href="#service">Service</a></div></div><section class="wrap block" id="research"><div class="label">One Framework, Two directions, three questions</div><div class="row"><h2>Research Overview</h2><div class="overview-links explore-links"><a class="btn" href="publications.html" target="_blank" rel="noopener noreferrer">Publications <span aria-hidden="true">↗</span></a><a class="btn" href="/src/lab.html" target="_blank" rel="noopener noreferrer">BiAlign Lab <span aria-hidden="true">↗</span></a></div></div><p class="mission">We study <strong>humans and AI as a coupled, evolving system</strong>. The <strong>Bidirectional <span class="bialign-name"><span class="alignment-pair"><span class="human">Human</span>–<span class="ai">AI</span></span></span> Alignment (BiAlign)</strong> framework guides our research on how to expand what people and AI can achieve together while reducing the risks that emerge as they adapt to each other. We combine <strong>NLP</strong> (Natural Language Processing), <strong>Speech Processing</strong>, and <strong>ML</strong> (Machine Learning) with <strong>HCI</strong> (Human–Computer Interaction), <strong>Psychology</strong>, and <strong>CSS</strong> (Computational Social Science).</p><div class="cards directions"><article><div class="tag">01 · Align AI with Humans</div>
+        <h3>How can we build and evaluate AI agents that safely expand human capabilities?</h3>
+        <p><b>Goals</b> We develop single- and multi-agent systems that help people reason, decide, and act. We build benchmarks to evaluate how reliably these agents follow human values and operate safely across tasks.</p>
         
-        I am a Tenure-Track Assistant Professor of <a class="post-link" href="https://cs.shanghai.nyu.edu/faculty" target="_blank">Computer Science at NYU Shanghai</a>, 
-        jointly affiliated with the <a class="post-link" href="https://cims.nyu.edu/dynamic/" target="_blank">Courant Institute at New York University</a>,
-        and affiliated as an Adjunct Associate Professor at the <a class="post-link" href="https://english.ecnu.edu.cn/" target="_blank">East China Normal University (ECNU)</a>.
-        <!-- I serve as the lead of Research and Student Engagement subcommittee in the Advisory Committee on AI and Innovation of NYU Shanghai. -->
-        I serve on NYU Shanghai's Advisory Committee on AI and Innovation, as the co-chair of the Faculty Research and Development subcommittee.
-        <!-- I serve on NYU Shanghai's AI & Innovation Advisory Committee, where I lead the Interdisciplinary AI Research subcommittee.  -->
-        I've been selected for <a class="post-link" href="https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights/" target="_blank"><b>AAAI 2027 New Faculty Highlights</b></a>, <a class="post-link" href=""><b>NSFC 2026 Young Scientists Fund</b></a> and multiple <a class="post-link" href=""><b>Shanghai Talent Awards</b></a>: Pearl Elite, Pujiang, Magnolia, and Oriental.
+        <button class="visual valuegraph" type="button" data-figure="valuegraph" aria-haspopup="dialog" aria-label="Enlarge ValueGraph · Mapping value trade-offs"><img loading="lazy" src="assets/papers/47.webp" alt="ValueGraph · Mapping value trade-offs"><span>ValueGraph · Mapping value trade-offs <b aria-hidden="true">⤢</b></span></button><div class="project-list"><h4>Featured Projects</h4><details class="fold "><summary><span>Value Alignment</span><small>6</small></summary><ul><li><div><a class="" href="https://arxiv.org/pdf/2501.15463" target="_blank" rel="noopener noreferrer">Mind the Value-Action Gap <span aria-hidden="true">↗</span></a> <small>· EMNLP 2025</small></div><span class="project-award"><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>Outstanding Paper</span></li><li><div><a class="" href="https://openreview.net/forum?id=vKZPHJifiQ" target="_blank" rel="noopener noreferrer">ValueGraph <span aria-hidden="true">↗</span></a> <small>· ICLR 2027</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2602.12134" target="_blank" rel="noopener noreferrer">Value Alignment Tax <span aria-hidden="true">↗</span></a> <small>· ACL 2026 Findings</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2511.02109" target="_blank" rel="noopener noreferrer">Deep Value Benchmark <span aria-hidden="true">↗</span></a> <small>· NeurIPS 2025</small></div></li><li><div><a class="" href="https://aclanthology.org/2025.winlp-main.15.pdf" target="_blank" rel="noopener noreferrer">ValueCompass <span aria-hidden="true">↗</span></a> <small>· EMNLP 2025 WiNLP</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2602.08567" target="_blank" rel="noopener noreferrer">ValueFlow <span aria-hidden="true">↗</span></a> <small>· arXiv 2026</small></div></li></ul></details><details class="fold "><summary><span>Agentic AI Safety</span><small>3</small></summary><ul><li><div><a class="" href="https://arxiv.org/html/2612.25191" target="_blank" rel="noopener noreferrer">DarkPattern Teaming <span aria-hidden="true">↗</span></a> <small>· ICLR 2027</small></div></li><li><div><a class="" href="https://philarchive.org/archive/MAOHDL" target="_blank" rel="noopener noreferrer">Halluci-Action <span aria-hidden="true">↗</span></a> <small>· NeurIPS 2026 BiAlign</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2510.11035" target="_blank" rel="noopener noreferrer">SusBench <span aria-hidden="true">↗</span></a> <small>· IUI 2026</small></div></li></ul></details><details class="fold "><summary><span>Human-Centered AI Systems</span><small>2</small></summary><ul><li><div><a class="" href="https://arxiv.org/pdf/2305.09770" target="_blank" rel="noopener noreferrer">ConvXAI <span aria-hidden="true">↗</span></a> <small>· CSCW 2023</small></div><span class="project-award"><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>Best Demo</span></li><li><div><a class="" href="https://arxiv.org/pdf/2310.05292" target="_blank" rel="noopener noreferrer">HypoCompass <span aria-hidden="true">↗</span></a> <small>· AIED 2024 / IJCAI 2025</small></div><span class="project-award"><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>AIED · Best Paper &amp; Best Interactive Event</span></li></ul></details></div></article><article><div class="tag">02 · Align Humans with AI</div>
+        <h3>How can humans explain and steer AI while retaining agency?</h3>
+        <p><b>Goals</b> Through human studies and interviews, We investigate what people and communities need from AI, whose values shape its use, and when people feel able to question or override its recommendations.</p>
         
+        <button class="visual darkfigure" type="button" data-figure="darkfigure" aria-haspopup="dialog" aria-label="Enlarge Five types of conversational manipulation"><img loading="lazy" src="assets/research/darkfigure.webp" alt="Five types of conversational manipulation"><span>Five types of conversational manipulation <b aria-hidden="true">⤢</b></span></button><div class="project-list"><h4>Featured Projects</h4><details class="fold "><summary><span>Human Agency & AI Influence</span><small>2</small></summary><ul><li><div><a class="" href="https://arxiv.org/pdf/2509.10830" target="_blank" rel="noopener noreferrer">The Siren Song of LLMs <span aria-hidden="true">↗</span></a> <small>· CHI 2026</small></div><span class="project-award"><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>Best Paper Honorable Mention</span></li><li><div>When You Don’t Know, Ask AI? <small>· CHI 2027</small></div></li></ul></details><details class="fold "><summary><span>Understanding & Oversight</span><small>2</small></summary><ul><li><div><a class="" href="https://dl.acm.org/doi/pdf/10.1145/3706598.3713714" target="_blank" rel="noopener noreferrer">PromptAuditor <span aria-hidden="true">↗</span></a> <small>· CHI 2025</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2504.01205" target="_blank" rel="noopener noreferrer">Epistemic Alignment <span aria-hidden="true">↗</span></a> <small>· COLM 2025</small></div></li></ul></details><details class="fold "><summary><span>Human Needs & Well-being</span><small>1</small></summary><ul><li><div><a class="" href="https://arxiv.org/abs/2611.26843" target="_blank" rel="noopener noreferrer">AROMA: AI Support for Mental Well-being <span aria-hidden="true">↗</span></a> <small>· CHI 2027</small></div></li></ul></details></div></article><article><div class="tag">03 · Human–AI Dynamics and Co-evolution</div>
+        <h3>What new capabilities and risks emerge as humans and AI co-evolve?</h3>
+        <p><b>Goals</b> We study how people and AI adapt to each other over time and how these feedback loops change what individuals and groups can achieve, the decisions they make, and the risks they face.</p>
         
-        <br>
-        <br>
-        I initiated the research on <a class="post-link" href="https://bialign.org/" target="_blank"><b>Bidirectional <span style="color:#DE4A4D"><b>Humans</b></span>-<span style="color:#1271CA"><b>AI</b></span> Alignment</b></a> (<a class="post-link" href="https://bialign.org/" target="_blank"><b>BiAlign Series</b></a> -- including <a class="post-link" href="https://hai-alignment-course.github.io/tutorial/" target="_blank">NeurIPS 2025 Tutorial</a> | <a class="post-link" href="https://bialign-workshop.github.io/" target="_blank">NeurIPS 2026 Workshop</a> | <a class="post-link" href="https://bialign-workshop.github.io/2026" target="_blank">CHI 2026 Workshop</a> | <a class="post-link" href="https://arxiv.org/abs/2406.09264" target="_blank">NeurIPS 2025 Position Paper</a> | <a class="post-link" href="https://bialign-workshop.github.io/#/" target="_blank">ICLR & CHI 2025 Workshop</a> | <a class="post-link" href="https://hua-shen.org/src/course_bialign.html" target="_blank">NYU Shanghai Course</a>),
-        in which I broadly pursue interdisciplinary research connecting multi-modal <span style="color:#1271CA"><b>AI</b></span> (e.g., Natural Language Processing, Speech Processing, and Machine Learning) and <span style="color:#DE4A4D"><b>Humans</b></span> (e.g, Human-Computer Interaction, Computational Social Science, Psychology).
-        My research aims to:
-        <br><br>
-
-        <div class="bio-quote">
-            <h4 style="margin: 0;"><i><b>"Maximizing Capabilities AND Minimizing Risks in Human-AI Co-Evolution"</b></i></h4>
-        </div>
-
-        that enables humans to interactively explain, audit, and collaborate with agentic AI (Align <span style="color:#DE4A4D"><b>Humans</b></span> with <span style="color:#1271CA"><b>AI</b></span>), and integrates human feedback and values to improve agentic AI (Align <span style="color:#1271CA"><b>AI</b></span> with <span style="color:#DE4A4D"><b>Humans</b></span>), achieving a <b>complete loop</b> of <b>Bidirectional <span style="color:#DE4A4D">Humans</span><span style="color:#F9AB10;font-weight: 900;">&#8596;</span><span style="color:#1271CA">AI</span> Alignment</b>.
-
-        <br>
-
-        <div class="highlight-box">
-            I'm always looking for talented students to join our <a class="post-link" href="https://hua-shen.org/src/lab.html" target="_blank"><img src="assets/images/lab_icon.png" alt="BiAlign Lab Logo" style="height:1.2em; vertical-align:middle; margin-right:4px;"><b>BiAlign Lab</b></a>! I am recruiting <b>PhD</b> students through both <a class="post-link" href="https://cs.nyu.edu/dynamic/phd/admissions/" target="_blank"><b>NYU Courant Computer Science Department</b></a>, as well as  as well as <a class="post-link" href="https://mp.weixin.qq.com/s/souplrRILvaXjPAD8Fy6ig?poc_token=HJjGE2ujTxrinXjbaZaVhgX1ANtTJAbuTfVpE9_y" target="_blank"><b>School of Data Science & Engineering</b></a> at <a class="post-link" href="https://dase.ecnu.edu.cn/" target="_blank"><b>East China Normal University (ECNU)</b></a>.
-            I also recruit talented <b>Undergraduate</b> and <b>Master</b> students for research. 
-            Please fill in this <a class="post-link" href="https://forms.gle/9ngzzyQM4sx1bZs69" target="_blank"><b>BiAlign Lab Interest Form</b></a>. I may not have time to respond to all emails, but I will reach out to those who are a good fit for our lab!
-            Possible research directions and representative papers are listed below:
-        </div>
-
-
-        <!-- ===== Research Direction Cards ===== -->
-        <div class="research-directions">
-
-            <div class="direction-card minimize">
-                <div class="direction-card-title">1. Minimizing Risks</div>
-                <li class="publist-direction">
-                    <b>Value Alignment:</b>
-                    <a class="post-link" href="https://arxiv.org/pdf/2501.15463" target="_blank"><i>Mind the Value-Action Gap</i> <span style="color: #333">(EMNLP 2025</span> <span class="award-highlight"><i class="fa-solid fa-trophy" style="font-size: 10pt; margin: 0 3pt"></i>Outstanding Paper</span><span style="color: #333">)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2602.12134" target="_blank"><i>Value Alignment Tax</i> <span style="color: #333">(ACL 2026 Findings)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2511.02109" target="_blank"><i>Deep Value Benchmark</i> <span style="color: #333">(NeurIPS 2025)</span></a>;
-                    <a class="post-link" href="https://aclanthology.org/2025.winlp-main.15.pdf" target="_blank"><i>ValueCompass</i> <span style="color: #333">(EMNLP 2025 WiNLP)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2602.08567" target="_blank"><i>ValueFlow</i> <span style="color: #333">(Arxiv 2026)</span></a>
-                </li>
-                <li class="publist-direction">
-                    <b>Agentic AI Safety & Risks:</b>
-                    <a class="post-link" href="https://arxiv.org/pdf/2509.10830" target="_blank"><i>LLM Dark Patterns</i> <span style="color: #333">(CHI 2026</span> <span class="award-highlight"><i class="fa-solid fa-trophy" style="font-size: 10pt; margin: 0 3pt"></i>Best Paper Honorable Mention</span><span style="color: #333">)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2510.11035" target="_blank"><i>SusBench</i> <span style="color: #333">(IUI 2026)</span></a>
-                </li>
-            </div>
-
-            <div class="direction-card maximize">
-                <div class="direction-card-title">2. Maximizing Capabilities</div>
-                <li class="publist-direction">
-                    <b>Epistemic & Cognitive Alignment:</b>
-                    <a class="post-link" href="https://arxiv.org/pdf/2305.09770" target="_blank"><i>ConvXAI</i> <span style="color: #333">(CSCW 2023</span> <span class="award-highlight"><i class="fa-solid fa-trophy" style="font-size: 10pt; margin: 0 3pt"></i>Best Demo</span><span style="color: #333">)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2504.01205" target="_blank"><i>Epistemic Alignment</i> <span style="color: #333">(COLM 2025)</span></a>;
-                    <a class="post-link" href="https://dl.acm.org/doi/pdf/10.1145/3706598.3713714" target="_blank"><i>PromptAuditor</i> <span style="color: #333">(CHI 2025)</span></a>
-                </li>
-                <li class="publist-direction">
-                    <b>Behavior & Representation Alignment:</b>
-                    <a class="post-link" href="https://arxiv.org/pdf/2310.05292" target="_blank"><i>HypoCompass</i> <span style="color: #333">(AIED 2024 / IJCAI 2025</span> <span class="award-highlight"><i class="fa-solid fa-trophy" style="font-size: 10pt; margin: 0 3pt"></i>Best Paper & Best Interactive Event</span><span style="color: #333">)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2601.11739" target="_blank"><i>Bridging Human Interpretation and Machine Representation</i> <span style="color: #333">(CHI 2026 BiAlign)</span></a>
-                </li>
-            </div>
-
-            <div class="direction-card dynamics">
-                <div class="direction-card-title">3. Dynamics & Co-evolution</div>
-                <li class="publist-direction">
-                    <b>Bidirectional Human-AI Alignment:</b>
-                    <a class="post-link" href="https://arxiv.org/pdf/2406.09264" target="_blank"><i>Bidirectional Human-AI Alignment</i> <span style="color: #333">(NeurIPS 2025 Position)</span></a>;
-                    <a class="post-link" href="https://nips.cc/virtual/2025/tutorial/109592" target="_blank"><i>Human-AI Alignment Tutorial</i> <span style="color: #333">(NeurIPS 2025</span> <span class="award-highlight"><i class="fa-solid fa-circle-play" style="font-size: 10pt; margin: 0 3pt"></i>Tutorial</span><span style="color: #333">)</span></a>;
-                    <a class="post-link" href="https://dl.acm.org/doi/pdf/10.1145/3772363.3778710" target="_blank"><i>Human-AI Interaction Alignment</i> <span style="color: #333">(CHI 2026)</span></a>;
-                    <a class="post-link" href="https://arxiv.org/pdf/2510.20039" target="_blank"><i>Bidirectional Opinion Dynamics</i> <span style="color: #333">(CHI 2026 BiAlign)</span></a>;
-                    <a class="post-link" href="https://openreview.net/pdf?id=HcTiacDN8N" target="_blank"><i>Bidirectional Alignment</i> <span style="color: #333">(ICLR 2025)</span></a>
-                </li>
-            </div>
-
-        </div>
-
-
-        <!-- <div class="highlight-box">
-            I am recruiting <b>PhD</b> students through <a class="post-link" href="https://cs.nyu.edu/dynamic/phd/admissions/" target="_blank"><b>NYU Courant Computer Science Department</b></a>. I'm also recruiting <b>Undergraduate</b> and <b>Master</b> students. See our <a class="post-link" href="https://hua-shen.org/src/lab.html" target="_blank"><b>BiAlign Lab page</b></a> and welcome to reach out!
-        </div> -->
-
-
-        <!-- ============ About Me ============ -->
-        <div class="section-title"> <span>About Me</span> </div>
-        I was a Postdoctoral Scholar at the <a class="post-link" href="https://ischool.uw.edu/" target="_blank">University of Washington</a> <a class="post-link" href="https://ischool.uw.edu/" target="_blank">iSchool</a> and <a class="post-link" href="https://www.raise.uw.edu/" target="_blank">RAISE</a> Center (2024-2025), and a Postdoctoral Research Fellow at <a class="post-link" href="https://www.si.umich.edu/" target="_blank">University of Michigan</a> <a class="post-link" href="https://www.si.umich.edu/" target="_blank">UMSI</a> and <a class="post-link" href="https://cse.engin.umich.edu/" target="_blank">CSE</a> (2023-2024). I obtained my Ph.D. degree at <a class="post-link" href="https://www.psu.edu/" target="_blank">Penn State</a> (2019-2023). I also interned in <a class="post-link" href="https://ai.google/research/" target="_blank">Google Research</a> (now <a class="post-link" href="https://deepmind.google/" target="_blank">Google DeepMind</a>) and <a class="post-link" href="https://www.amazon.science/tag/alexa" target="_blank">Amazon Alexa AI</a> (now <a class="post-link" href="https://deepmind.google/" target="_blank">Amazon AGI</a>).
-        Deeply grateful for my mentors, collaborators, and students&#129505;!
-
-
-        <!-- ============ Recent Activities ============ -->
-        <div class="section-title"> <span>Recent Activities</span> </div>
-        <div class="collapsible-items" id="news-section">
-            <div class="news-item">
-                <span class="news-date">2026-12</span>
-                <span class="news-content">Attending NeurIPS 2026 in Sydney, organizing our <a class="post-link" href="https://bialign.org/neurips2026" target="_blank"><b>BiAlign Workshop</b></a> and <a class="post-link" href="https://neurips.cc/virtual/2026/loc/sydney/177857" target="_blank"><b>Education Track</b>: Trustworthy AI in the Age of LLMs</a> @NeurIPS 2026!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-11</span>
-                <span class="news-content">Selected as the <a class="post-link" href="https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights/" target="_blank"><b>AAAI 2027 New Faculty Highlights</b></a>. Attending AAAI 2027 to give my talk on BiAlign!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-10</span>
-                <span class="news-content">Serving as <b>Area Chair</b> for <a class="post-link" href="https://aclrollingreview.org/dates" target="_blank"><b>ACL 2026 Rolling Review</b></a> October Cycle!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-08</span>
-                <span class="news-content">Giving the opening tutorial at the <strong><span class="award-highlight"><a class="post-link" href="https://www.cmu.edu/ai-sdm/research/human-ai-workshop/2026_workshop/2026-programming/index.html" target="_blank">Human-AI Complementarity Workshop: Dynamic Alignment</span></strong></a>, hosted by the <strong><span class="award-highlight"><i class="fa-solid fa-landmark"></i> <a class="post-link" href="https://www.cmu.edu/ai-sdm/research/human-ai-workshop/index.html" target="_blank">NSF AI Institute for Societal Decision Making (AI-SDM)</a></span></strong>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-08</span>
-                <span class="news-content">Honored to receive the <strong><span class="award-highlight"><i class="fa-solid fa-landmark"></i> 2026 NSFC Young Scientists Fund (Category C)</span></strong>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-08</span>
-                <span class="news-content">Giving the first <strong><a class="post-link" href="https://www.cmu.edu/ai-sdm/research/human-ai-workshop/2026_workshop/2026-programming/index.html" target="_blank">Tutorial on Bidirectional and Dynamic Human-AI Alignment</a></strong> at the <strong>2026 NSF AI-SDM Workshop on Human-AI Complementarity for Decision Making</strong> in September!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-08</span>
-                <span class="news-content">Two papers accepted by <strong><a class="post-link" href="https://2026.emnlp.org/" target="_blank">EMNLP 2026 Findings</a></strong>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-07</span>
-                <span class="news-content">We are organizing the <strong><a class="post-link" href="https://bialign-workshop.github.io/neurips2026" target="_blank">NeurIPS 2026 Workshop on Dynamic Alignment in Human-AI Coupled Systems</a></strong> (2nd BiAlign Workshop)! Multiple co-organizers and I will attend in person in Sydney!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-06</span>
-                <span class="news-content">Honored to receive the <strong><span class="award-highlight"><i class="fa-solid fa-landmark"></i> 2026 Thinking Machines Lab Research Grant</span></strong>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-03</span>
-                <span class="news-content">Congrats to <a class="post-link" href="https://www.linkedin.com/in/yike-cassandra-shi" target="_blank">Yike</a> for her first CHI 2026 paper, <a class="post-link" href="https://arxiv.org/pdf/2509.10830" target="_blank">The Dark Patterns in LLMs</a>, received <strong><span class="award-highlight"><i class="fa-solid fa-trophy"></i> Best Paper Honorable Mention Award</span></strong>! Welcome to share your experiences with <a class="post-link" href="https://llm-dark-pattern.com/" target="_blank"><span class="award-highlight"><b>LLM Dark Patterns in our Website</b></span></a>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-01</span>
-                <span class="news-content">Received the prestigious <strong><span class="award-highlight"><i class="fa-solid fa-trophy"></i> Google Gemini Academic Program Award</span></strong> to support our BiAlign research with <a class="post-link" href="https://gemini.google.com/app" target="_blank"><b>Gemini Model</b></a>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2026-01</span>
-                <span class="news-content">Organizing our <strong><a class="post-link" href="https://bialign-workshop.github.io/" target="_blank">CHI 2026 BiAlign Workshop</a></strong> with our <a class="post-link" href="https://bialign-workshop.github.io/2026/organizers" target="_blank">amazing collaborators</a>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2025-12</span>
-                <span class="news-content">Truly honored to receive four talent program awards from Shanghai in 2025: <strong><span class="award-highlight">Pearl Elite Talent</span></strong>, <strong><span class="award-highlight">Pujiang Talent</span></strong>, <strong><span class="award-highlight">Magnolia Talent</span></strong>, and <strong><span class="award-highlight">Oriental Talent</span></strong> Awards. Many thanks!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2025-12</span>
-                <span class="news-content">Gave an <a class="post-link" href="https://2025.ieeeasru.org/program/invited-speakers" target="_blank">invited talk</a> at <strong><a class="post-link" href="https://2025.ieeeasru.org/program/invited-speakers" target="_blank">ASRU 2025 @ Hawaii</a></strong> on human-centered alignment in Speech LLMs.</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2025-12</span>
-                <span class="news-content">Attending <strong><a class="post-link" href="https://neurips.cc/" target="_blank">NeurIPS 2025 @ San Diego</a></strong> for one <strong><a class="post-link" href="https://nips.cc/virtual/2025/tutorial/109592" target="_blank">Human-AI Alignment Tutorial</a></strong>, and two papers: <strong><a class="post-link" href="https://arxiv.org/abs/2406.09264" target="_blank">Towards Bidirectional Human-AI Alignment</a></strong> and <strong><a class="post-link" href="../assets/files/neurips25_dvb.pdf" target="_blank">Deep Value Benchmark</a></strong>.</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2025-11</span>
-                <span class="news-content"><strong><a class="post-link" href="https://arxiv.org/pdf/2501.15463" target="_blank">Mind the Value-Action Gap</a></strong> has been awarded as the <span class="award-highlight"><i class="fa-solid fa-trophy"></i> Outstanding Paper Award</span> at <strong><a class="post-link" href="https://2025.emnlp.org/" target="_blank">EMNLP 2025</a></strong>!</span>
-            </div>
-            <div class="news-item">
-                <span class="news-date">2025-11</span>
-                <span class="news-content">Attending <strong><a class="post-link" href="https://2025.emnlp.org/" target="_blank">EMNLP 2025 @ Suzhou</a></strong> to present two papers: <strong><a class="post-link" href="https://arxiv.org/pdf/2501.15463" target="_blank">Mind the Value-Action Gap</a></strong> and <strong><a class="post-link" href="https://arxiv.org/pdf/2409.09586" target="_blank">ValueCompass</a></strong>.</span>
-            </div>
-
-            <!-- Hidden items (shown on toggle) -->
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-10</span>
-                <span class="news-content">Attending <strong><a class="post-link" href="https://colmweb.org/" target="_blank">COLM 2025 @ Montreal</a></strong> to support our <strong><a class="post-link" href="https://arxiv.org/abs/2504.01205" target="_blank">Epistemic Alignment</a></strong> work.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-10</span>
-                <span class="news-content">Attending <strong>Human Flourishing with AI</strong> workshop @ <strong><a class="post-link" href="https://www.media.mit.edu/" target="_blank">MIT Media Lab</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Our <strong><a class="post-link" href="https://arxiv.org/abs/2406.09264" target="_blank">Bidirectional Human-AI Alignment</a></strong> paper is accepted by <strong><a class="post-link" href="https://neurips.cc/" target="_blank">NeurIPS 2025 Position Track</a></strong> (&lt;6% Acceptance Rate)!</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Our <strong><a class="post-link" href="https://arxiv.org/pdf/2501.15463" target="_blank">Mind the Value-Action Gap</a></strong> paper is accepted by <strong><a class="post-link" href="https://2025.emnlp.org/" target="_blank">EMNLP 2025 Main</a></strong>!</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Our <strong><a class="post-link" href="" target="_blank">Deep Value Benchmark</a></strong> paper is accepted by <strong><a class="post-link" href="https://neurips.cc/" target="_blank">NeurIPS 2025 Spotlight!</a></strong></span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Our <strong><a class="post-link" href="https://arxiv.org/pdf/2409.09586" target="_blank">ValueCompass</a></strong> paper is accepted by <strong><a class="post-link" href="https://www.winlp.org/" target="_blank">EMNLP 2025 WiNLP Workshop</a></strong>!</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">I'm co-chairing the <strong><a class="post-link" href="https://winlp-workshop.github.io/" target="_blank">WiNLP Workshop @ EMNLP 2025</a></strong> and attend EMNLP 2025 in person to organize!</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Attended <b>AI Welfare Symposium</b> @ <strong><a class="post-link" href="https://www.hku.hk/" target="_blank">University of Hong Kong</a></strong> to discuss amazing book written by <strong><a class="post-link" href="https://shanghai.nyu.edu/content/computer-science" target="_blank">Google DeepMind</a></strong> scientists!</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Teaching a new course: <strong><a class="post-link" href="https://hua-shen.org/src/course_bialign.html" target="_blank">Bidirectional Human-AI Alignment</a></strong> @ <strong><a class="post-link" href="https://shanghai.nyu.edu/content/computer-science" target="_blank">NYU Shanghai</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Serve in <b>Research Development Committee</b> of Computer Science @ <strong><a class="post-link" href="https://shanghai.nyu.edu/content/computer-science" target="_blank">NYU Shanghai</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-09</span>
-                <span class="news-content">Starting Assistant Professor of Computer Science @ <strong><a class="post-link" href="https://shanghai.nyu.edu/content/computer-science" target="_blank">NYU Shanghai</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-08</span>
-                <span class="news-content"><strong><a class="post-link" href="https://nips.cc/virtual/2025/tutorial/109592" target="_blank">Human-AI Alignment Tutorial</a></strong> accepted @ <strong><a class="post-link" href="https://neurips.cc/" target="_blank">NeurIPS 2025</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-08</span>
-                <span class="news-content">Gave a talk on <b>Bidirectional Alignment & Value Alignment</b> @ <strong><a class="post-link" href="https://rdi.berkeley.edu/events/agentic-ai-summit" target="_blank">UC Berkeley Agentic AI Summit</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-08</span>
-                <span class="news-content"><strong>Serving as Associate Chair</strong> @ <strong><a class="post-link" href="https://chi2026.acm.org/" target="_blank">CHI 2026</a></strong>.</span>
-            </div>
-            <div class="news-item hidden-item">
-                <span class="news-date">2025-08</span>
-                <span class="news-content"><strong>Serving as a PC member</strong> @ <strong><a class="post-link" href="https://aaai.org/conference/aaai/aaai-26/" target="_blank">AAAI 2026, AAAI AI Alignment Track</a></strong>.</span>
-            </div>
-
-            <button class="toggle-btn" onclick="toggleSection('news-section', this)">Show more</button>
-        </div>
-
-
-        <!-- ============ Selected Honors/Awards ============ -->
-        <div class="section-title"> <span>Selected Honors/Awards</span> </div>
-        <div class="collapsible-items" id="awards-section">
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>NSFC Young Scientists Fund (Category C)</strong>, (<span class="award-highlight">Single PI</span>), China, 2026
-            </li>
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Thinking Machines Lab Research Grant</strong>, (<span class="award-highlight">Single PI</span>), <a class="post-link" href="https://deepmind.google/" target="_blank">Thinking Machines Lab</a>, 2026
-            </li>
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Best Paper Honorable Mention Award</strong>, (<a class="post-link" href="https://arxiv.org/pdf/2509.10830" target="_blank">LLM Dark Pattern</a> Paper), (<span class="award-highlight">Last-Author, PI</span>), CHI 2026
-            </li>
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Google Gemini Academic Program Award</strong>, (<span class="award-highlight">Single PI</span>), <a class="post-link" href="https://deepmind.google/" target="_blank">Google DeepMind</a>, 2026
-            </li>
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Outstanding Paper Award</strong>, (<a class="post-link" href="https://arxiv.org/pdf/2501.15463" target="_blank">Mind the Value-Action Gap</a> Paper), (<span class="award-highlight">Top 1%, First-Author</span>), EMNLP 2025
-            </li>
-            <!-- <li class="award-item">
-                <strong>Pujiang Talent Award</strong>, (<span class="award-highlight">&#165;300,000, Single PI</span>), Shanghai, China, 2025
-            </li> -->
-            <li class="award-item">
-                <strong>Pujiang Talent Award</strong>, (<span class="award-highlight">Single PI</span>), Shanghai, China, 2025
-            </li>
-            <li class="award-item">
-                <strong>Oriental Talent Award</strong>, (<span class="award-highlight">Single PI</span>), Shanghai, China, 2025
-            </li>
-            <li class="award-item">
-                <strong>Magnolia Talent Award</strong>, (<span class="award-highlight"> Single PI</span>), Shanghai, China, 2025
-            </li>
-            <li class="award-item">
-                <strong>Pearl Elite Talent Award</strong>, (<span class="award-highlight">Single PI</span>), Shanghai, China, 2025
-            </li>
-            <li class="award-item">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Best Paper</strong>, (<a class="post-link" href="https://arxiv.org/pdf/2310.05292.pdf" target="_blank">HypoCompass Paper</a>), (<span class="award-highlight">Top 1%</span>, 1/76), AIED, 2024
-            </li>
-
-            <!-- Hidden awards -->
-            <li class="award-item hidden-item-block" style="display:none">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Best Interactive Event Award</strong>, (<a class="post-link" href="https://arxiv.org/pdf/2310.05292.pdf" target="_blank">HypoCompass Paper</a>), (<span class="award-highlight">Top 1%</span>, 1/76), AIED, 2024
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Carnegie Funds for Faculty Development</strong>, University of Michigan, School of Information, 2024
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Best Demo</strong>, (<a class="post-link" href="https://arxiv.org/pdf/2305.09770" target="_blank">ConvXAI Paper</a>), (<span class="award-highlight">Top 6%, First-Author</span>, 1/16), CSCW, 2023
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Google Research Science Conference Scholarships</strong>, (<a class="post-link" href="https://aclanthology.org/2023.emnlp-main.613.pdf" target="_blank">MultiturnCleanup Paper, First-Author</a>), Google Research, 2023
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Rising Star of Data Science</strong>, UC San Diego, UChicago, Stanford University, 2023
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <span class="award-highlight"><i class="fa-solid fa-trophy"></i></span> <strong>Best Paper Award Honorable Mention</strong>, (<a class="post-link" href="https://arxiv.org/abs/2302.07346" target="_blank">ScatterShot Paper</a>), (<span class="award-highlight">Top 5%</span>, 3/65), IUI, 2023
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Graduate Student Travel Grant</strong>, IST, PennState, 2020, 2022
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>CRA-W Grad Cohort Award</strong>, Grad Cohort Workshop for Women, 2019
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Lehigh University Fellowship</strong>, Lehigh University, 2018-2019
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Outstanding Master Degree</strong> (<a class="post-link" href="">Top 12.5%</a>, 5/40), RenMin University of China, 2015
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Liaison Officer</strong> (<a class="post-link" href="">Top 1%</a>, 30/3000), Delegation of Singapore Deputy Prime Minister at <a class="post-link" href="https://www.apec.org/">APEC</a>, 2014
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Outstanding Merit Student</strong> (<a class="post-link" href="">Top 0.2%</a>, 1/550), Beijing, 2013
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Excellent Graduate</strong> (<a class="post-link" href="">Top 0.2%</a>, 1/550), Beijing, 2013
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Outstanding-Dissertation Award</strong> (<a class="post-link" href="">Top 0.5%</a>, 3/550), USTB, 2013
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>National Endeavor Fellowship, Nationwide</strong> (<a class="post-link" href="">Top 2%</a>, 5/550), National, 2011 and 2012
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Vice Chairman</strong> (<a class="post-link" href="">Top 0.3%</a>, 10/3000), <a class="post-link" href="https://baike.baidu.com/item/%E5%8C%97%E4%BA%AC%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%AD%A6%E7%94%9F%E4%BC%9A/361270#5">The 6th presidium of the 22nd USTB student union</a>, 2011-2012
-            </li>
-            <li class="award-item hidden-item-block" style="display:none">
-                <strong>Alumni Funding Scholarship</strong> (<a class="post-link" href="">Top 0.3%</a>, 8/3,000), USTB, 2012
-            </li>
-
-            <button class="toggle-btn" onclick="toggleSection('awards-section', this)">Show more</button>
-        </div>
-
-
-        <!-- ============ Selected Services ============ -->
-        <div class="section-title"> <span>Selected Services</span> </div>
-        <div class="collapsible-items" id="services-section">
-
-            <div class="services-group-title">Organizer & Chair</div>
-            <li class="service-item"><strong>Organizer</strong>, <a class="post-link" href="https://bialign-workshop.github.io/" target="_blank">NeurIPS 2026 BiAlign Workshop</a></li>
-            <li class="service-item"><strong>Organizer</strong>, <a class="post-link" href="https://bialign-workshop.github.io/2026" target="_blank">CHI 2026 BiAlign Workshop</a></li>
-            <li class="service-item"><strong>Leading Organizer & Chair</strong>, <a class="post-link" href="https://bialign-workshop.github.io/" target="_blank">ICLR 2025 BiAlign Workshop</a>, <a class="post-link" href="https://bialign-workshop.github.io/" target="_blank">CHI 2025 BiAlign SIG</a></li>
-            <li class="service-item"><strong>Organizing Co-Chair</strong>, <a class="post-link" href="" target="_blank">EMNLP 2025 WiNLP Workshop</a></li>
-            <li class="service-item"><strong>Organizing Co-Chair</strong>, <a class="post-link" href="" target="_blank">CSCW 2025 Design for Hope Workshop</a></li>
-
-            <div class="services-group-title">Area Chair & Associate Chair</div>
-            <li class="service-item"><strong>Area Chair</strong>, <a class="post-link" href="" target="_blank">COLM 2026</a></li>
-            <li class="service-item"><strong>CHI 2026 Best Paper Committee</strong>, <a class="post-link" href="" target="_blank">CHI 2026</a></li>
-            <li class="service-item"><strong>Associate Chair (Poster Track)</strong>, <a class="post-link" href="" target="_blank">CHI 2026</a></li>
-            <li class="service-item"><strong>Associate Chair (Main Track)</strong>, <a class="post-link" href="" target="_blank">CHI 2026</a></li>
-            <li class="service-item"><strong>CHI 2026 Workshops Jury</strong>, <a class="post-link" href="" target="_blank">CHI 2026</a></li>
-            <li class="service-item"><strong>Area Chair</strong>, <a class="post-link" href="https://aclrollingreview.org/" target="_blank">ACL Rolling Review 2025</a></li>
-            <li class="service-item"><strong>Best Paper Committee</strong>, CHI 2025</li>
-            <li class="service-item"><strong>Associate Chair</strong>, CHI 2025</li>
-            <li class="service-item"><strong>Associate Chair</strong>, <a class="post-link" href="" target="_blank">CHI 2024 LBW</a></li>
-
-            <!-- Hidden services -->
-            <div class="services-group-title hidden-item-block" style="display:none">Program Committee & Reviewer</div>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Program Committee</strong>, <a class="post-link" href="" target="_blank">AAAI 2026, AAAI 2026 AI Alignment Track</a></li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Program Committee</strong>, ACL 2023, ACL 2021</li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Program Committee</strong>, EMNLP 2023, EMNLP 2022</li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Program Committee</strong>, CHI 2023 In2Writing Workshop, ICML 2023 AI & HCI Workshop</li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Reviewer</strong>, NeurIPS 2025</li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Reviewer</strong>, TOCHI 2025, UIST 2025, CSCW 2025, FAccT 2025</li>
-            <li class="service-item hidden-item-block" style="display:none"><strong>Reviewer</strong>, NAACL 2024, ICASSP 2024, EMNLP 2023, ARR 2021 - 2025</li>
-
-            <button class="toggle-btn" onclick="toggleSection('services-section', this)">Show more</button>
-        </div>
-
-    </div>
-
-    </div>
-
-</div>
-
-
-<script>
-function toggleSection(sectionId, btn) {
-    var section = document.getElementById(sectionId);
-    section.classList.toggle('expanded');
-    if (section.classList.contains('expanded')) {
-        btn.textContent = 'Show less';
-        // Also show hidden-item-block elements
-        var blocks = section.querySelectorAll('.hidden-item-block');
-        blocks.forEach(function(el) { el.style.display = ''; });
-    } else {
-        btn.textContent = 'Show more';
-        var blocks = section.querySelectorAll('.hidden-item-block');
-        blocks.forEach(function(el) { el.style.display = 'none'; });
-    }
-}
-</script>
+        <button class="visual pyramid" type="button" data-figure="pyramid" aria-haspopup="dialog" aria-label="Enlarge Human scale × AI configuration"><img loading="lazy" src="assets/research/pyramid.webp" alt="Human scale × AI configuration"><span>Human scale × AI configuration <b aria-hidden="true">⤢</b></span></button><div class="project-list"><h4>Featured Projects</h4><details class="fold "><summary><span>Foundations of BiAlign</span><small>3</small></summary><ul><li><div><a class="" href="https://arxiv.org/pdf/2406.09264" target="_blank" rel="noopener noreferrer">Bidirectional Human-AI Alignment <span aria-hidden="true">↗</span></a> <small>· NeurIPS 2025 Position</small></div></li><li><div><a class="" href="https://www.alphaxiv.org/en/pdf/2612.bialign-human-ai-alignment-mechanisms" target="_blank" rel="noopener noreferrer">BiAlign Pyramid <span aria-hidden="true">↗</span></a> <small>· Preprint</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2601.11739" target="_blank" rel="noopener noreferrer">Bridging Human Interpretation and Machine Representation <span aria-hidden="true">↗</span></a> <small>· ICML 2026</small></div></li></ul></details><details class="fold "><summary><span>Interaction Dynamics</span><small>3</small></summary><ul><li><div><a class="" href="https://arxiv.org/pdf/2612.36176" target="_blank" rel="noopener noreferrer">User Dynamics in Human–Agent Interactions <span aria-hidden="true">↗</span></a> <small>· Preprint</small></div></li><li><div><a class="" href="https://dl.acm.org/doi/pdf/10.1145/3772363.3778710" target="_blank" rel="noopener noreferrer">Human-AI Interaction Alignment <span aria-hidden="true">↗</span></a> <small>· CHI 2026</small></div></li><li><div><a class="" href="https://arxiv.org/pdf/2510.20039" target="_blank" rel="noopener noreferrer">Bidirectional Opinion Dynamics <span aria-hidden="true">↗</span></a> <small>· CHI 2026 BiAlign</small></div></li></ul></details><details class="fold "><summary><span>Collective Behavior & AI Societies</span><small>1</small></summary><ul><li><div>Social Norms in LLM Societies <small>· Ongoing research</small></div></li></ul></details></div></article></div></section><section class="wrap cycle home-cycle" id="lifecycle" aria-labelledby="cycle-title">
+    <div class="cycle-art"><svg xmlns="http://www.w3.org/2000/svg" class="cycle-map" viewBox="0 0 620 494" text-anchor="middle" font-family="system-ui,sans-serif" color="#473078" aria-label="Research Lifecycle">
+    <title>Research Lifecycle</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#9a82c9"/></marker></defs>
+    <circle cx="310" cy="244" r="185" fill="none" stroke="#ded6f1" stroke-width="1.2"/>
+    <path d="M364.1 67.1 A185 185 0 0 1 436.2 108.7" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/><path d="M492.7 215.1 A185 185 0 0 1 490.3 285.6" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/><path d="M426.4 387.8 A185 185 0 0 1 385.2 413.0" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/><path d="M255.9 420.9 A185 185 0 0 1 183.8 379.3" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/><path d="M127.3 272.9 A185 185 0 0 1 126.0 224.7" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/><path d="M183.8 108.7 A185 185 0 0 1 255.9 67.1" stroke="#9a82c9" stroke-width="2.2" marker-end="url(#tip)" fill="none"/>
+    <g transform="translate(310 244)"><circle r="103" fill="#2f1d50"/><circle r="96" fill="none" stroke="#9b85ce" stroke-opacity=".55"/>
+    <path d="M0 -30 C-48 -88 -48 28 0 -30" stroke="#ff9994" stroke-width="3" fill="none"/><path d="M0 -30 C48 -88 48 28 0 -30" stroke="#99c9ff" stroke-width="3" fill="none"/><circle cy="-30" r="4" fill="#ffcf7c"/>
+    <text y="17" fill="white" font-family="Georgia,serif" font-size="29">BiAlign</text>
+    <text y="42" fill="#f3dcaf" font-size="14">New questions</text></g>
+    <a href="#stage-theory" data-step="theory" aria-label="01 Frameworks &amp; Theory" transform="translate(310.0 59.0)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="0" y="39" font-size="16.5" font-weight="600" fill="currentColor">01 · Frameworks &amp; Theory</text>
+          <text class="short-name" display="none" x="0" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Theory</text></a><a href="#stage-data" data-step="data" aria-label="02 Datasets" transform="translate(470.2 151.5)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="21" y="39" font-size="16.5" font-weight="600" fill="currentColor">02 · Datasets</text>
+          <text class="short-name" display="none" x="28" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Data</text></a><a href="#stage-method" data-step="method" aria-label="03 Methods &amp; Algorithms" transform="translate(470.2 336.5)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m8 4-5 8 5 8m8-16 5 8-5 8M14 3l-4 18"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="21" y="39" font-size="16.5" font-weight="600" fill="currentColor">03 · Methods &amp; Algorithms</text>
+          <text class="short-name" display="none" x="28" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Methods</text></a><a href="#stage-system" data-step="system" aria-label="04 Systems" transform="translate(310.0 429.0)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 8h5m-5 4h9"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="0" y="39" font-size="16.5" font-weight="600" fill="currentColor">04 · Systems</text>
+          <text class="short-name" display="none" x="0" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Systems</text></a><a href="#stage-bench" data-step="bench" aria-label="05 Benchmarks" transform="translate(149.8 336.5)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 19a10 10 0 1 1 18 0H3ZM12 15l5-6M5 12h1m6-6v1"/><circle cx="12" cy="15" r="1.5"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="-21" y="39" font-size="16.5" font-weight="600" fill="currentColor">05 · Benchmarks</text>
+          <text class="short-name" display="none" x="-28" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Benchmarks</text></a><a href="#stage-human" data-step="human" aria-label="06 Human Studies" transform="translate(149.8 151.5)">
+          <rect x="-106" y="-39" width="212" height="78" rx="16" fill="transparent"/>
+          <circle class="disc" cy="-10" r="26" stroke="#9376ca" fill="white" stroke-width="1.6"/>
+          <g transform="translate(-12 -22)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 5a3.5 3.5 0 0 1 0 6m2 3q4 1 4 7"/></g>
+          <text class="long-name" paint-order="stroke" stroke="white" stroke-width="6" x="-21" y="39" font-size="16.5" font-weight="600" fill="currentColor">06 · Human Studies</text>
+          <text class="short-name" display="none" x="-28" y="43" fill="currentColor" font-size="24" font-weight="600" paint-order="stroke" stroke="white" stroke-width="7">Human Studies</text></a></svg></div>
+    <div class="cycle-text"><div class="label">How we work</div><h2 id="cycle-title">Research Lifecycle</h2>
+    <p>We turn questions into tools, test them with people, and use what we learn to refine our theories. Select a stage to explore the work.</p>
+    <div class="cycle-pages" aria-live="polite"><div class="stage" id="stage-theory"><div class="stage-label">01 / 06　Frameworks &amp; Theory</div><h3>Approaches</h3><ul><li>Synthesize evidence across AI and HCI</li><li>Model how humans and AI adapt to each other</li><li>Map alignment challenges across individuals and communities</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://arxiv.org/abs/2406.09264" target="_blank" rel="noopener noreferrer">Bidirectional Human–AI Alignment <span aria-hidden="true">↗</span></a> <small>· NeurIPS 2025 · Position</small></li><li><a href="https://www.alphaxiv.org/en/pdf/2612.bialign-human-ai-alignment-mechanisms" target="_blank" rel="noopener noreferrer">BiAlign Pyramid <span aria-hidden="true">↗</span></a> <small>· Preprint</small></li></ul><a class="btn" href="/src/lab.html?type=theory#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div><div class="stage" id="stage-data"><div class="stage-label">02 / 06　Datasets</div><h3>Approaches</h3><ul><li>Analyze real-world human–AI interactions</li><li>Curate scenarios that reveal competing values</li><li>Pair stated values with observed choices</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://huggingface.co/datasets/Tinyhope/Value_Alignment_Tax" target="_blank" rel="noopener noreferrer">Value Alignment Tax <span aria-hidden="true">↗</span></a> <small>· ACL 2026 · Findings</small></li><li><a href="https://github.com/huashen218/value_action_gap" target="_blank" rel="noopener noreferrer">ValueActionLens <span aria-hidden="true">↗</span></a> <small>· EMNLP 2025</small></li></ul><a class="btn" href="/src/lab.html?type=data#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div><div class="stage" id="stage-method"><div class="stage-label">03 / 06　Methods &amp; Algorithms</div><h3>Approaches</h3><ul><li>Simulate how users pursue goals across turns</li><li>Adapt test conversations to uncover manipulation</li><li>Represent value trade-offs as graphs</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://arxiv.org/html/2612.25191" target="_blank" rel="noopener noreferrer">DarkPattern Teaming <span aria-hidden="true">↗</span></a> <small>· ICLR 2027</small></li><li><a href="https://openreview.net/forum?id=vKZPHJifiQ" target="_blank" rel="noopener noreferrer">ValueGraph <span aria-hidden="true">↗</span></a> <small>· ICLR 2027</small></li><li><a href="https://arxiv.org/pdf/2612.36176" target="_blank" rel="noopener noreferrer">Human-Grounded User Dynamics <span aria-hidden="true">↗</span></a> <small>· Preprint</small></li></ul><a class="btn" href="/src/lab.html?type=method#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div><div class="stage" id="stage-system"><div class="stage-label">04 / 06　Systems</div><h3>Approaches</h3><ul><li>Build single- and multi-agent systems</li><li>Equip agents with tools to solve tasks together</li><li>Design interfaces for questioning AI feedback</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://github.com/huashen218/convxai" target="_blank" rel="noopener noreferrer">ConvXAI <span aria-hidden="true">↗</span></a> <small>· CSCW 2023</small></li><li><a href="https://github.com/Gentopia-AI/Gentopia" target="_blank" rel="noopener noreferrer">Gentopia <span aria-hidden="true">↗</span></a> <small>· EMNLP 2023</small></li></ul><a class="btn" href="/src/lab.html?type=system#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div><div class="stage" id="stage-bench"><div class="stage-label">05 / 06　Benchmarks</div><h3>Approaches</h3><ul><li>Build benchmarks for emerging AI risks</li><li>Test whether models apply values in new contexts</li><li>Evaluate agents on deceptive interfaces</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://arxiv.org/abs/2510.11035" target="_blank" rel="noopener noreferrer">SusBench <span aria-hidden="true">↗</span></a> <small>· IUI 2026</small></li><li><a href="https://arxiv.org/pdf/2511.02109" target="_blank" rel="noopener noreferrer">Deep Value Benchmark <span aria-hidden="true">↗</span></a> <small>· NeurIPS 2025</small></li></ul><a class="btn" href="/src/lab.html?type=bench#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div><div class="stage" id="stage-human"><div class="stage-label">06 / 06　Human Studies</div><h3>Approaches</h3><ul><li>Conduct controlled experiments and user studies</li><li>Use semi-structured interviews to study trust in AI advice</li><li>Track changes in human and AI judgments over time</li></ul>
+        <h3>Featured Projects</h3><ul class="stage-projects"><li><a href="https://www.arxiv.org/pdf/2509.10830" target="_blank" rel="noopener noreferrer">The Siren Song of LLMs <span aria-hidden="true">↗</span></a> <small>· CHI 2026</small></li><li><a href="https://arxiv.org/pdf/2510.20039" target="_blank" rel="noopener noreferrer">Bidirectional Opinion Dynamics <span aria-hidden="true">↗</span></a> <small>· CHI 2026 · BiAlign</small></li></ul><a class="btn" href="/src/lab.html?type=human#open" target="_blank" rel="noopener noreferrer">Explore lab projects ↗</a></div></div>
+    <div class="cycle-nav" hidden><button aria-label="Previous stage">←</button><button aria-label="Next stage">→</button></div></div></section><section id="initiative" class="wrap block"><div class="label">BiAlign Community</div><div class="row"><h2>BiAlign Series Overview</h2><div class="overview-links explore-links"><a class="btn" href="https://bialign.org/" target="_blank" rel="noopener noreferrer">BiAlign Series <span aria-hidden="true">↗</span></a><a class="btn" href="teaching.html" target="_blank" rel="noopener noreferrer">Courses <span aria-hidden="true">↗</span></a></div></div>
+ <div class="initiativeIntro"><div><h3>From a position paper to a community</h3><p>In 2024, my coauthors and I proposed the <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6ca96cdaad328fbee240e6fa8f609b0-Abstract-Position_Paper_Track.html" target="_blank" rel="noopener noreferrer">BiAlign framework</a>. We launched the <a href="https://bialign.org/" target="_blank" rel="noopener noreferrer">BiAlign Series</a> to unite researchers across ML, NLP, HCI, and AI safety in tackling emerging challenges in human–AI alignment.</p>
+ <p>After the <a href="https://bialign.org/2026/" target="_blank" rel="noopener noreferrer">CHI 2026 BiAlign Workshop</a>, we proposed studying alignment <strong>across scales</strong>. The <a href="https://www.alphaxiv.org/en/pdf/2612.bialign-human-ai-alignment-mechanisms" target="_blank" rel="noopener noreferrer">BiAlign Pyramid</a> maps how alignment challenges shift from one person using an AI assistant to entire communities interacting with multiple agents.</p>
+ <p>After the <a href="https://bialign.org/neurips2026/" target="_blank" rel="noopener noreferrer">NeurIPS 2026 BiAlign Workshop</a>, we proposed studying how the capabilities and safety risks of humans and AI <strong>change dynamically as they co-evolve</strong>.</p>
+ </div><button class="visual framework" type="button" data-figure="framework" aria-haspopup="dialog" aria-label="Enlarge Two directions of alignment"><img loading="lazy" src="assets/research/framework.webp" alt="Two directions of alignment"><span>Two directions of alignment <b aria-hidden="true">⤢</b></span></button></div>
+ <div class="journey"><div class="stops" role="group" aria-label="BiAlign events"><button type="button" aria-controls="event-2025" data-event="2025" aria-pressed="false"><time>Apr 2025</time><b>ICLR & CHI Workshop</b></button><button type="button" aria-controls="event-course2025" data-event="course2025" aria-pressed="false"><time>Fall 2025</time><b>NYU Shanghai Course</b></button><button type="button" aria-controls="event-neurips2025" data-event="neurips2025" aria-pressed="false"><time>Dec 2025</time><b>NeurIPS Tutorial</b></button><button type="button" aria-controls="event-2026" data-event="2026" aria-pressed="false"><time>Apr 2026</time><b>CHI Workshop</b></button><button type="button" aria-controls="event-nsfai2026" data-event="nsfai2026" aria-pressed="false"><time>Sep 2026</time><b>NSF AI-SDM Tutorial</b></button><button type="button" aria-controls="event-neurips2026" data-event="neurips2026" aria-pressed="true"><time>Dec 2026</time><b>NeurIPS Workshop</b></button></div><div aria-live="polite"><div id="event-2025" class="eventScene" hidden><a href="https://bialign.org/2025/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="ICLR & CHI · Apr 2025 · Singapore & Japan · Hua Shen introducing the BiAlign framework at the lectern" src="assets/research/2025-opening.webp"></a><div><small>Workshop & SIG · Singapore & Japan</small><h3>ICLR & CHI · Apr 2025</h3><p>The first workshop and SIG brought machine learning and HCI researchers together to define shared questions about alignment.</p><a class="" href="https://bialign.org/2025/" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div><div id="event-course2025" class="eventScene" hidden><a href="https://bialign.org/course2025/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="NYU Shanghai · Fall 2025 · Shanghai · BiAlign class portrait" src="assets/research/course2025-group.webp"></a><div><small>Course · Shanghai</small><h3>NYU Shanghai · Fall 2025</h3><p>Students examined both sides of alignment in a computer science course on human–AI interaction.</p><a class="" href="courses/bialign/2025-fall/index.html" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div><div id="event-neurips2025" class="eventScene" hidden><a href="https://bialign.org/neurips2025/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="NeurIPS · Dec 2025 · San Diego · Welcoming the tutorial audience" src="assets/research/neurips2025-talk.webp"></a><div><small>Tutorial · San Diego</small><h3>NeurIPS · Dec 2025</h3><p>A tutorial and panel connected the foundations of alignment to the choices researchers make when building and evaluating systems.</p><a class="" href="https://bialign.org/neurips2025/" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div><div id="event-2026" class="eventScene" hidden><a href="https://bialign.org/2026/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="CHI · Apr 2026 · Barcelona · Workshop participants posing for a group portrait" src="assets/research/2026-portrait.webp"></a><div><small>Workshop · Barcelona</small><h3>CHI · Apr 2026</h3><p>The workshop focused on how alignment plays out during interactions between people and AI.</p><a class="" href="https://bialign.org/2026/" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div><div id="event-nsfai2026" class="eventScene" hidden><a href="https://bialign.org/nsfai2026/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="NSF AI-SDM · Sep 2026 · Pittsburgh · In-person and remote participants together" src="assets/research/nsfai2026-group.webp"></a><div><small>Tutorial · Pittsburgh</small><h3>NSF AI-SDM · Sep 2026</h3><p>We explored how human judgment and AI capabilities can complement one another as preferences change.</p><a class="" href="https://bialign.org/nsfai2026/" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div><div id="event-neurips2026" class="eventScene" ><a href="https://bialign.org/neurips2026/moments/" target="_blank" rel="noopener noreferrer"><img loading="lazy" alt="NeurIPS · Dec 2026 · Sydney · Hua Shen moderating Panel I with Yoshua Bengio and fellow panelists" src="assets/research/neurips2026-panel.webp"></a><div><small>Workshop · Sydney</small><h3>NeurIPS · Dec 2026</h3><p>Researchers discussed how people and AI agents change one another’s behavior through repeated interactions.</p><a class="" href="https://bialign.org/neurips2026/" target="_blank" rel="noopener noreferrer">View Event <span aria-hidden="true">↗</span></a></div></div></div></div></section><section class="wrap block" id="news"><span id="news-section" aria-hidden="true"></span><div class="label">Recent activities</div><div class="row"><h2>News</h2></div><div class="record news-paper"><time datetime="2026-12">2026-12</time><div>Two papers, <a href="https://arxiv.org/html/2612.25191" target="_blank" rel="noopener noreferrer">DarkPattern Teaming</a> and <a href="https://openreview.net/forum?id=vKZPHJifiQ" target="_blank" rel="noopener noreferrer">ValueGraph</a>, accepted by <strong class="news-venue">ICLR 2027</strong>! Co-organizing <a href="https://safevoiceagents.com/" target="_blank" rel="noopener noreferrer">SafeVoiceAgents</a> Workshop at <strong class="news-venue">ICLR 2027</strong>!</div></div><div class="record news-paper"><time datetime="2026-12">2026-12</time><div>Two papers, <strong>When You Don’t Know, Ask AI?</strong> and <a href="https://arxiv.org/abs/2611.26843" target="_blank" rel="noopener noreferrer">AROMA</a>, accepted by <strong class="news-venue">CHI 2027</strong>! Two workshops — The 2nd <strong class="news-venue">CHI 2027</strong> <a href="https://bialign.org/chi2027/" target="_blank" rel="noopener noreferrer">BiAlign Workshop</a> &amp; co-organizing the <a href="https://proactivity-paradox.github.io/" target="_blank" rel="noopener noreferrer">Proactivity Paradox</a> Workshop — at <strong class="news-venue">CHI 2027</strong>!</div></div><div class="record news-grant"><time datetime="2026-12">2026-12</time><div>Selected for the <mark><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l2 2 3-4"/></svg>2027 NSFC Excellent Young Scientists Fund (Overseas)</mark>.</div></div><div class="record news-event"><time datetime="2026-12">2026-12</time><div>At NeurIPS 2026 in Sydney, I organized the <a href="https://bialign.org/neurips2026" target="_blank" rel="noopener noreferrer">BiAlign Workshop</a> and the session “<a href="https://neurips.cc/virtual/2026/loc/sydney/177857" target="_blank" rel="noopener noreferrer">Education Track: Trustworthy AI in the Age of LLMs</a>”.</div></div><div class="record news-milestone"><time datetime="2026-11">2026-11</time><div>Selected for <mark><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><a href="https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights/" target="_blank" rel="noopener noreferrer">AAAI 2027 New Faculty Highlights</a></mark> to present my work on BiAlign.</div></div><div class="record news-service"><time datetime="2026-10">2026-10</time><div>Served as an <strong class="news-venue">Area Chair</strong> for the October cycle of <a href="https://aclrollingreview.org/dates" target="_blank" rel="noopener noreferrer">ACL Rolling Review</a>.</div></div><div class="record news-talk"><time datetime="2026-08">2026-08</time><div>Invited to give the opening tutorial on Bidirectional and Dynamic Human–AI Alignment at the September <a href="https://www.cmu.edu/ai-sdm/research/human-ai-workshop/2026_workshop/2026-programming/index.html" target="_blank" rel="noopener noreferrer">Workshop on Human–AI Complementarity</a> hosted by <a href="https://www.cmu.edu/ai-sdm/research/human-ai-workshop/index.html" target="_blank" rel="noopener noreferrer">NSF AI-SDM</a>.</div></div><div class="record news-grant"><time datetime="2026-08">2026-08</time><div>Honored to receive the <mark><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l2 2 3-4"/></svg>2026 NSFC Young Scientists Fund (Category C)</mark>!</div></div><div class="record news-paper"><time datetime="2026-08">2026-08</time><div>Two papers accepted by <a href="https://2026.emnlp.org/" target="_blank" rel="noopener noreferrer">EMNLP 2026 Findings</a>!</div></div><details class="fold news-archive"><summary><span>View All News</span><span>Show Less</span></summary><div class="record news-grant"><time datetime="2026-06">2026-06</time><div>Honored to receive the <mark><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l2 2 3-4"/></svg>2026 Thinking Machines Lab Research Grant</mark>!</div></div><div class="record news-award"><time datetime="2026-03">2026-03</time><div>Congratulations to <a href="https://www.linkedin.com/in/yike-cassandra-shi" target="_blank" rel="noopener noreferrer">Yike Shi</a> on the CHI 2026 <mark><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>Best Paper Honorable Mention Award</mark> for <a href="https://arxiv.org/pdf/2509.10830" target="_blank" rel="noopener noreferrer">The Siren Song of LLMs</a>. Share your experiences on the <a href="https://llm-dark-pattern.com/" target="_blank" rel="noopener noreferrer">project website</a>.</div></div><div class="record news-grant"><time datetime="2026-01">2026-01</time><div>Received the prestigious <mark><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8M9.5 9l2 2 3-4"/></svg>Google Gemini Academic Program Award</mark> to support our BiAlign research with <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini Model</a>!</div></div><div class="record news-event"><time datetime="2026-01">2026-01</time><div>Organizing our <a href="https://bialign.org/2026/" target="_blank" rel="noopener noreferrer">CHI 2026 BiAlign Workshop</a> with our <a href="https://bialign.org/2026/organizers/" target="_blank" rel="noopener noreferrer">amazing collaborators</a>!</div></div><div class="record news-award"><time datetime="2025-12">2025-12</time><div>Truly honored to receive <mark><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>four talent program awards</mark> from Shanghai in 2025: Pearl Elite Talent, Pujiang Talent, Magnolia Talent, and Oriental Talent Awards. Many thanks!</div></div><div class="record news-talk"><time datetime="2025-12">2025-12</time><div>Gave an <a href="https://2025.ieeeasru.org/program/invited-speakers" target="_blank" rel="noopener noreferrer">invited talk</a> at <a href="https://2025.ieeeasru.org/program/invited-speakers" target="_blank" rel="noopener noreferrer">ASRU 2025 @ Hawaii</a> on human-centered alignment in Speech LLMs.</div></div><div class="record news-event"><time datetime="2025-12">2025-12</time><div>Attending <a href="https://neurips.cc/" target="_blank" rel="noopener noreferrer">NeurIPS 2025 @ San Diego</a> for one <a href="https://nips.cc/virtual/2025/tutorial/109592" target="_blank" rel="noopener noreferrer">Human-AI Alignment Tutorial</a>, and two papers: <a href="https://arxiv.org/abs/2406.09264" target="_blank" rel="noopener noreferrer">Towards Bidirectional Human-AI Alignment</a> and <a href="https://arxiv.org/pdf/2511.02109" target="_blank" rel="noopener noreferrer">Deep Value Benchmark</a>.</div></div><div class="record news-award"><time datetime="2025-11">2025-11</time><div><a href="https://arxiv.org/pdf/2501.15463" target="_blank" rel="noopener noreferrer">Mind the Value-Action Gap</a> has been awarded as the <mark><svg class="award-icon" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14v2h4v3c0 3.7-2.8 6.7-6.4 7.1A7 7 0 0 1 13.5 16v2.5H16a2 2 0 0 1 2 2V22H6v-1.5a2 2 0 0 1 2-2h2.5V16a7 7 0 0 1-3.1-1.9C3.8 13.7 1 10.7 1 7V4h4V2Zm0 4H3v1c0 2 1.1 3.7 2.7 4.5A8 8 0 0 1 5 8V6Zm14 0v2a8 8 0 0 1-.7 3.5A5 5 0 0 0 21 7V6Z"/></svg>Outstanding Paper Award</mark> at <a href="https://2025.emnlp.org/" target="_blank" rel="noopener noreferrer">EMNLP 2025</a>!</div></div><div class="record news-event"><time datetime="2025-11">2025-11</time><div>Attending <a href="https://2025.emnlp.org/" target="_blank" rel="noopener noreferrer">EMNLP 2025 @ Suzhou</a> to present two papers: <a href="https://arxiv.org/pdf/2501.15463" target="_blank" rel="noopener noreferrer">Mind the Value-Action Gap</a> and <a href="https://arxiv.org/pdf/2409.09586" target="_blank" rel="noopener noreferrer">ValueCompass</a>.</div></div><div class="record news-event"><time datetime="2025-10">2025-10</time><div>Attending <a href="https://colmweb.org/" target="_blank" rel="noopener noreferrer">COLM 2025 @ Montreal</a> to support our <a href="https://arxiv.org/abs/2504.01205" target="_blank" rel="noopener noreferrer">Epistemic Alignment</a> work.</div></div><div class="record news-event"><time datetime="2025-10">2025-10</time><div>Attending Human Flourishing with AI workshop @ <a href="https://www.media.mit.edu/" target="_blank" rel="noopener noreferrer">MIT Media Lab</a>.</div></div><div class="record news-paper"><time datetime="2025-09">2025-09</time><div>Our <a href="https://arxiv.org/abs/2406.09264" target="_blank" rel="noopener noreferrer">Bidirectional Human-AI Alignment</a> paper is accepted by <a href="https://neurips.cc/" target="_blank" rel="noopener noreferrer">NeurIPS 2025 Position Track</a> (&lt;6% Acceptance Rate)!</div></div><div class="record news-paper"><time datetime="2025-09">2025-09</time><div>Our <a href="https://arxiv.org/pdf/2501.15463" target="_blank" rel="noopener noreferrer">Mind the Value-Action Gap</a> paper is accepted by <a href="https://2025.emnlp.org/" target="_blank" rel="noopener noreferrer">EMNLP 2025 Main</a>!</div></div><div class="record news-paper"><time datetime="2025-09">2025-09</time><div>Our Deep Value Benchmark paper is accepted by <a href="https://neurips.cc/" target="_blank" rel="noopener noreferrer">NeurIPS 2025 Spotlight</a>!</div></div><div class="record news-paper"><time datetime="2025-09">2025-09</time><div>Our <a href="https://arxiv.org/pdf/2409.09586" target="_blank" rel="noopener noreferrer">ValueCompass</a> paper is accepted by <a href="https://www.winlp.org/" target="_blank" rel="noopener noreferrer">EMNLP 2025 WiNLP Workshop</a>!</div></div><div class="record news-service"><time datetime="2025-09">2025-09</time><div>I&#x27;m co-chairing the <a href="https://winlp-workshop.github.io/" target="_blank" rel="noopener noreferrer">WiNLP Workshop @ EMNLP 2025</a> and attend EMNLP 2025 in person to organize!</div></div><div class="record news-event"><time datetime="2025-09">2025-09</time><div>Attended AI Welfare Symposium @ <a href="https://www.hku.hk/" target="_blank" rel="noopener noreferrer">University of Hong Kong</a> to discuss amazing book written by <a href="https://shanghai.nyu.edu/content/computer-science" target="_blank" rel="noopener noreferrer">Google DeepMind</a> scientists!</div></div><div class="record news-service"><time datetime="2025-09">2025-09</time><div>Teaching a new course: <a href="courses/bialign/index.html">Bidirectional Human-AI Alignment</a> @ <a href="https://shanghai.nyu.edu/content/computer-science" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>.</div></div><div class="record news-service"><time datetime="2025-09">2025-09</time><div>Serve in Research Development Committee of Computer Science @ <a href="https://shanghai.nyu.edu/content/computer-science" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>.</div></div><div class="record news-milestone"><time datetime="2025-09">2025-09</time><div>Starting Assistant Professor of Computer Science @ <a href="https://shanghai.nyu.edu/content/computer-science" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>.</div></div><div class="record news-talk"><time datetime="2025-08">2025-08</time><div>Gave a talk on Bidirectional Alignment &amp; Value Alignment @ <a href="https://rdi.berkeley.edu/events/agentic-ai-summit" target="_blank" rel="noopener noreferrer">UC Berkeley Agentic AI Summit</a>.</div></div><div class="record news-service"><time datetime="2025-08">2025-08</time><div>Serving as Associate Chair @ <a href="https://chi2026.acm.org/" target="_blank" rel="noopener noreferrer">CHI 2026</a>.</div></div><div class="record news-service"><time datetime="2025-08">2025-08</time><div>Serving as a PC member @ <a href="https://aaai.org/conference/aaai/aaai-26/" target="_blank" rel="noopener noreferrer">AAAI 2026, AAAI AI Alignment Track</a>.</div></div></details></section><script src="news.js"></script><section class="wrap block" id="honors"><span id="awards-section" aria-hidden="true"></span><div class="label">Recognition</div><div class="row"><h2>Grants &amp; Honors</h2></div><div class="line"><time>2027</time><b><a class="" href="https://aaai.org/conference/aaai/aaai-27/new-faculty-highlights/" target="_blank" rel="noopener noreferrer">AAAI New Faculty Highlights <span aria-hidden="true">↗</span></a></b><div><span class="recognition-tag">International Faculty Recognition</span></div></div><div class="line"><time>2027</time><b>NSFC Excellent Young Scientists Fund (Overseas)</b><div><span class="recognition-tag">National Talent Recognition</span></div></div><div class="line"><time>2026</time><b>NSFC Young Scientists Fund (Category C)</b><div><span class="recognition-tag">National Research Grant · Sole PI</span></div></div><div class="line"><time>2026</time><b>CHI <span class="award-label" title="Top 5% of accepted CHI 2026 papers">Best Paper Honorable Mention (Top 5%)</span></b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2509.10830" target="_blank" rel="noopener noreferrer">Paper: The Siren Song of LLMs <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2026</time><b>Thinking Machines Lab Research Grant</b><div>Sole PI</div></div><div class="line"><time>2026</time><b>Google Gemini Academic Program Award</b><div>Sole PI</div></div><div class="line"><time>2025</time><b>EMNLP <span class="award-label" title="Estimate based on 1 Best Paper and 7 Outstanding Papers among 3,228 EMNLP 2025 Main and Findings acceptances.">Outstanding Paper Award (≈ Top 0.25%)</span></b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2501.15463" target="_blank" rel="noopener noreferrer">Paper: Mind the Value-Action Gap <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2025</time><b>Shanghai Pearl Elite Talent Award</b><div><span class="recognition-tag">Shanghai Talent Recognition</span></div></div><div class="line"><time>2025</time><b>Shanghai Pujiang Talent Award</b><div><span class="recognition-tag">Shanghai Talent Recognition</span></div></div><div class="line"><time>2025</time><b>Shanghai Magnolia Talent Award</b><div><span class="recognition-tag">Shanghai Talent Recognition</span></div></div><div class="line"><time>2025</time><b>Shanghai Oriental Talent Award</b><div><span class="recognition-tag">Shanghai Talent Recognition</span></div></div><div class="line"><time>2024</time><b>AIED Best Paper</b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2310.05292" target="_blank" rel="noopener noreferrer">Paper: HypoCompass <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2024</time><b>AIED Best Interactive Event Award</b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2310.05292" target="_blank" rel="noopener noreferrer">Paper: HypoCompass <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2023</time><b>CSCW Best Demo Award</b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2305.09770" target="_blank" rel="noopener noreferrer">Paper: ConvXAI <span aria-hidden="true">↗</span></a></div></div><details class="fold "><summary>Earlier recognition &amp; fellowships · 2011–2024</summary><div class="line"><time>2024</time><b>Carnegie Funds for Faculty Development<span class="honor-detail">University of Michigan School of Information</span></b><div><span class="recognition-tag">Faculty Development Grant</span></div></div><div class="line"><time>2023</time><b>Google Research Science Conference Scholarship<span class="honor-detail">First author</span></b><div><a class="distinction paper-tag" href="https://aclanthology.org/2023.emnlp-main.613.pdf" target="_blank" rel="noopener noreferrer">Paper: MultiTurnCleanup <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2023</time><b>Rising Star of Data Science<span class="honor-detail">UC San Diego, University of Chicago and Stanford University</span></b><div><span class="recognition-tag">Rising Star Recognition</span></div></div><div class="line"><time>2023</time><b>IUI Best Paper Honorable Mention (Top 5%)</b><div><a class="distinction paper-tag" href="https://arxiv.org/abs/2302.07346" target="_blank" rel="noopener noreferrer">Paper: ScatterShot <span aria-hidden="true">↗</span></a></div></div><div class="line"><time>2020, 2022</time><b>Graduate Student Travel Grant<span class="honor-detail">Penn State College of Information Sciences and Technology</span></b><div><span class="recognition-tag">Travel Grant</span></div></div><div class="line"><time>2019</time><b>CRA-W Grad Cohort Award<span class="honor-detail">Grad Cohort Workshop for Women</span></b><div><span class="recognition-tag">Workshop Award</span></div></div><div class="line"><time>2018–19</time><b>Lehigh University Fellowship</b><div><span class="recognition-tag">University Fellowship</span></div></div><div class="line"><time>2015</time><b>Outstanding Master’s Degree<span class="honor-detail">Renmin University of China</span></b><div><span class="recognition-tag">University Recognition</span></div></div><div class="line"><time>2014</time><b>APEC Liaison Officer<span class="honor-detail">Delegation of the Deputy Prime Minister of Singapore</span></b><div><span class="recognition-tag">Top 1% · 30/3,000</span></div></div><div class="line"><time>2013</time><b>Beijing Outstanding Merit Student</b><div><span class="recognition-tag">Top 0.2% · 1/550</span></div></div><div class="line"><time>2013</time><b>Beijing Excellent Graduate</b><div><span class="recognition-tag">Top 0.2% · 1/550</span></div></div><div class="line"><time>2013</time><b>Outstanding Dissertation Award<span class="honor-detail">University of Science and Technology Beijing</span></b><div><span class="recognition-tag">Top 0.5% · 3/550</span></div></div><div class="line"><time>2012</time><b>Alumni Scholarship<span class="honor-detail">University of Science and Technology Beijing</span></b><div><span class="recognition-tag">Top 0.3% · 8/3,000</span></div></div><div class="line"><time>2011–12</time><b>National Endeavor Fellowship</b><div><span class="recognition-tag">Top 2% · 5/550</span></div></div><div class="line"><time>2011–12</time><b>Student Union Vice Chair<span class="honor-detail">University of Science and Technology Beijing · 6th Presidium, 22nd Student Union</span></b><div><span class="recognition-tag">Top 0.3% · 10/3,000</span></div></div></details></section><section class="wrap block" id="service"><span id="services-section" aria-hidden="true"></span><div class="label">Service</div><div class="row"><h2>Academic Service</h2></div><h3>Workshop Organizer</h3><dl class="service-list academic-roles"><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/chi2027/" target="_blank" rel="noopener noreferrer">CHI BiAlign Workshop <span aria-hidden="true">↗</span></a> (Upcoming)</span><time>2027</time></dd></div><div class="service-row"><dt>Co-organizer</dt><dd><span><a class="" href="https://proactivity-paradox.github.io/" target="_blank" rel="noopener noreferrer">CHI Workshop on The Proactivity Paradox: Rethinking Initiative, Agency, and Control in Human–AI Interactions <span aria-hidden="true">↗</span></a> (Upcoming)</span><time>2027</time></dd></div><div class="service-row"><dt>Co-organizer</dt><dd><span><a class="" href="https://safevoiceagents.com/" target="_blank" rel="noopener noreferrer">ICLR SafeVoiceAgents Workshop <span aria-hidden="true">↗</span></a> (Upcoming)</span><time>2027</time></dd></div><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/neurips2026/" target="_blank" rel="noopener noreferrer">NeurIPS BiAlign Workshop <span aria-hidden="true">↗</span></a></span><time>2026</time></dd></div><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/nsfai2026/" target="_blank" rel="noopener noreferrer">NSF AI-SDM BiAlign Tutorial <span aria-hidden="true">↗</span></a></span><time>2026</time></dd></div><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/2026/" target="_blank" rel="noopener noreferrer">CHI BiAlign Workshop <span aria-hidden="true">↗</span></a></span><time>2026</time></dd></div><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/neurips2025/" target="_blank" rel="noopener noreferrer">NeurIPS BiAlign Tutorial <span aria-hidden="true">↗</span></a></span><time>2025</time></dd></div><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/2025/" target="_blank" rel="noopener noreferrer">ICLR BiAlign Workshop <span aria-hidden="true">↗</span></a></span><time>2025</time></dd></div></dl><details class="fold service-more"><summary><span class="more-label">Show 3 more roles</span><span class="less-label">Show fewer roles</span></summary><dl class="service-list academic-roles"><div class="service-row"><dt>Leading Organizer</dt><dd><span><a class="" href="https://bialign.org/2025/" target="_blank" rel="noopener noreferrer">CHI BiAlign SIG <span aria-hidden="true">↗</span></a></span><time>2025</time></dd></div><div class="service-row"><dt>Organizing Co-Chair</dt><dd><span><a class="" href="https://winlp-workshop.github.io/" target="_blank" rel="noopener noreferrer">EMNLP WiNLP Workshop <span aria-hidden="true">↗</span></a></span><time>2025</time></dd></div><div class="service-row"><dt>Organizing Co-Chair</dt><dd><span>CSCW Design for Hope Workshop</span><time>2025</time></dd></div></dl></details><h3>Academic Service (Selected)</h3><dl class="service-list academic-roles"><div class="service-row"><dt>Area Chair</dt><dd><span>COLM</span><time>2026</time></dd></div><div class="service-row"><dt>Area Chair</dt><dd><span>ACL Rolling Review</span><time>2026</time></dd></div><div class="service-row"><dt>Area Chair</dt><dd><span>ACL Rolling Review</span><time>2025</time></dd></div><div class="service-row"><dt>Associate Chair</dt><dd><span>CHI · Papers</span><time>2026</time></dd></div><div class="service-row"><dt>Associate Chair</dt><dd><span>CHI · Posters</span><time>2026</time></dd></div><div class="service-row"><dt>Associate Chair</dt><dd><span>CHI</span><time>2025</time></dd></div><div class="service-row"><dt>Associate Chair</dt><dd><span>CHI · Late-Breaking Work</span><time>2024</time></dd></div><div class="service-row"><dt>Best Paper Committee</dt><dd><span>CHI</span><time>2026</time></dd></div></dl><details class="fold service-more"><summary><span class="more-label">Show 44 more roles</span><span class="less-label">Show fewer roles</span></summary><dl class="service-list academic-roles"><div class="service-row"><dt>Best Paper Committee</dt><dd><span>CHI</span><time>2025</time></dd></div><div class="service-row"><dt>Workshops Jury</dt><dd><span>CHI</span><time>2026</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>AAAI · Main Track</span><time>2026</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>AAAI · AI Alignment Track</span><time>2026</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>CHI HCXAI Workshop</span><time>2024</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>ACL</span><time>2023</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>EMNLP</span><time>2023</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>CHI In2Writing Workshop</span><time>2023</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>ICML AI &amp; HCI Workshop</span><time>2023</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>EMNLP</span><time>2022</time></dd></div><div class="service-row"><dt>Program Committee</dt><dd><span>ACL</span><time>2021</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ICLR</span><time>2027</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CHI</span><time>2027</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>NeurIPS</span><time>2026</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>FAccT</span><time>2026</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2026</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>NeurIPS</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>FAccT</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>UIST</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CSCW</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACM TOCHI</span><time>2025</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CHI</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CSCW</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>NAACL</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ICASSP</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACM TiiS</span><time>2024</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CHI · Late-Breaking Work</span><time>2023</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2023</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>EMNLP</span><time>2023</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>NeurIPS HEGM Workshop</span><time>2022</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CHI · Late-Breaking Work</span><time>2022</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2022</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACL Rolling Review</span><time>2021</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>KDD</span><time>2020</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>KDD</span><time>2019</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ICDM</span><time>2019</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ASONAM</span><time>2019</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACM TIST</span><time>2019</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>ACM TOIS</span><time>2019</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>CIKM</span><time>2018</time></dd></div><div class="service-row"><dt>Reviewer</dt><dd><span>IEEE Big Data</span><time>2018</time></dd></div></dl></details><h3>University Service</h3><dl class="service-list"><div class="service-row"><dt>Subcommittee Co-Chair</dt><dd><strong>NYU Shanghai Advisory Committee on AI and Innovation</strong><p>Faculty Research &amp; Development Subcommittee</p></dd></div><div class="service-row"><dt>Community Representative</dt><dd>Sanlin Town, Pudong New Area, Shanghai</dd></div><div class="service-row"><dt>Committee Member</dt><dd><strong>Computer Science, Data Science and Engineering (CSDSE)</strong><p>Research Development Committee</p></dd></div></dl></section><dialog class="viewer" id="fig-valuegraph" aria-labelledby="title-valuegraph"><form method="dialog"><button autofocus aria-label="Close">×</button></form><h3 id="title-valuegraph">ValueGraph</h3><div class="zoomspace"><button data-zoom aria-pressed="false" aria-label="Toggle zoom"><img loading="lazy" src="assets/papers/47.webp" alt="ValueGraph · Mapping value trade-offs"></button></div><p>ValueGraph represents how language models prioritize competing values. The figure shows how responses from 22 models are turned into graphs that reveal which values each model favors.</p><a class="" href="https://openreview.net/pdf?id=vKZPHJifiQ" target="_blank" rel="noopener noreferrer">ValueGraph · Figure 1 <span aria-hidden="true">↗</span></a></dialog><dialog class="viewer" id="fig-darkfigure" aria-labelledby="title-darkfigure"><form method="dialog"><button autofocus aria-label="Close">×</button></form><h3 id="title-darkfigure">The Siren Song of LLMs</h3><div class="zoomspace"><button data-zoom aria-pressed="false" aria-label="Toggle zoom"><img loading="lazy" src="assets/research/darkfigure.webp" alt="Five types of conversational manipulation"></button></div><p>In a study with 34 participants, people sometimes recognized exaggerated agreement or biased framing, but sometimes saw the same behaviors as ordinary help.</p><a class="" href="https://arxiv.org/abs/2509.10830" target="_blank" rel="noopener noreferrer">CHI 2026 · Figure 1 <span aria-hidden="true">↗</span></a></dialog><dialog class="viewer" id="fig-pyramid" aria-labelledby="title-pyramid"><form method="dialog"><button autofocus aria-label="Close">×</button></form><h3 id="title-pyramid">BiAlign Pyramid</h3><div class="zoomspace"><button data-zoom aria-pressed="false" aria-label="Toggle zoom"><img loading="lazy" src="assets/research/pyramid.webp" alt="Human scale × AI configuration"></button></div><p>The pyramid connects three shared functions — represent, measure and steer — to challenges that depend on how many people and agents interact.</p><a class="" href="https://www.alphaxiv.org/en/pdf/2612.bialign-human-ai-alignment-mechanisms" target="_blank" rel="noopener noreferrer">BiAlign Pyramid · Figure 1 <span aria-hidden="true">↗</span></a></dialog><dialog class="viewer" id="fig-framework" aria-labelledby="title-framework"><form method="dialog"><button autofocus aria-label="Close">×</button></form><h3 id="title-framework">Towards Bidirectional Human–AI Alignment</h3><div class="zoomspace"><button data-zoom aria-pressed="false" aria-label="Toggle zoom"><img loading="lazy" src="assets/research/framework.webp" alt="Two directions of alignment"></button></div><p>Feedback helps shape the next version of an AI system. People also learn to critique the system and adapt how they work with it. Each process changes the conditions for the other.</p><a class="" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6ca96cdaad328fbee240e6fa8f609b0-Abstract-Position_Paper_Track.html" target="_blank" rel="noopener noreferrer">NeurIPS 2025 · Position Paper Track <span aria-hidden="true">↗</span></a></dialog><script src="initiative.js"></script></main><footer class="home-note wrap"><small lang="en"><em>Ad Astra Per Aspera</em> <span class="note-divider">|</span> © Hua Shen</small></footer><script>
+ const sw=document.querySelector('#language');sw.onclick=()=>{sw.hash=location.hash;const url=new URL(sw.href);const ids=[...document.querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]);if(ids.length||document.querySelector('.reading'))url.searchParams.set('open',ids.join(','));sw.href=url.href};
+ const expanded=new URLSearchParams(location.search).get('open');if(expanded)expanded.split(',').forEach(i=>{const el=document.querySelectorAll('details')[i];if(el)el.open=true});
+ if(location.hash==='#alumni'&&document.querySelector('#alumni details'))document.querySelector('#alumni details').open=true;
+ document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===btn));document.querySelectorAll('[data-group]').forEach(p=>p.hidden=btn.dataset.filter!='all'&&btn.dataset.filter!=p.dataset.group)});
+ </script></body></html>

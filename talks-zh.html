@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>课程与教程</title><a href="teaching-zh.html?group=3">课程与教程</a><script>
+ const url=new URL("teaching-zh.html",location.href),old=new URLSearchParams(location.search);
+ url.searchParams.set("group","3");
+ const year=["2026", "2025", "2024", "2023", "2022", "2021"][Number(old.get("group"))-1];
+ if(year)url.searchParams.set("year",year);
+ if(old.has("q"))url.searchParams.set("q",old.get("q"));
+ location.replace(url.href);
+ </script></html>

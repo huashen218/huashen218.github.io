@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Courses &amp; Tutorials</title><a href="teaching.html?group=3">Courses &amp; Tutorials</a><script>
+ const url=new URL("teaching.html",location.href),old=new URLSearchParams(location.search);
+ url.searchParams.set("group","3");
+ const year=["2026", "2025", "2024", "2023", "2022", "2021"][Number(old.get("group"))-1];
+ if(year)url.searchParams.set("year",year);
+ if(old.has("q"))url.searchParams.set("q",old.get("q"));
+ location.replace(url.href);
+ </script></html>
