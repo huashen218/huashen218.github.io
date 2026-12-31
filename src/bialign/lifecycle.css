@@ -1,0 +1,43 @@
+/* Research lifecycle */
+.cycle{display:grid;grid-template-columns:54% 42%;gap:4%;align-items:center;border-top:1px solid var(--line);padding-block:60px}
+.cycle-map{display:block;width:100%;height:auto;overflow:visible}
+.cycle-map a{color:#473078;cursor:pointer;text-decoration:none}
+.cycle-map a:hover .disc,.cycle-map a:focus-visible .disc{fill:#efe8ff;stroke-width:3}
+.cycle-map a[aria-current=step] .disc{fill:#fff0bf;stroke:#d7a13c;stroke-width:3}
+.cycle-text h2{margin:6px 0 12px}
+.cycle-text p{margin:0 0 18px;line-height:1.6}
+.cycle-pages{border-top:1px solid #ded6f1;padding-top:21px;min-height:310px}
+.stage-label{color:#6f489d;font-weight:650;font-size:14px}
+.stage h3{font-size:23px;line-height:1.24;margin:10px 0}
+.cycle-nav:not([hidden]){display:flex;align-items:center;gap:10px;margin-top:18px}
+.cycle-nav button{font:inherit;cursor:pointer;border:1px solid #d9cdea;background:white;color:#473078;width:40px;height:40px;border-radius:50%}
+.cycle-nav button:hover{background:#f4effc}
+.cycle-nav a{margin-left:auto;font-size:14px}
+
+
+
+@media(max-width:900px){
+ .cycle{grid-template-columns:100%;gap:20px;padding-block:36px}
+ .cycle-art,.cycle-text{width:100%;max-width:600px;margin:auto}
+ .cycle-pages{min-height:0}
+}
+@media(max-width:540px){
+ .cycle-map .long-name{display:none}
+ .cycle-map .short-name{display:block}
+}
+
+.home-cycle [hidden]{display:none!important}
+.home-cycle{scroll-margin-top:90px;margin-top:22px}
+.home-cycle .cycle-pages{min-height:0}
+.home-cycle .cycle-nav button{width:44px;height:44px}
+.home-cycle .cycle-text p{font-size:17px}
+@media(min-width:941px){#research .directions article:not(:has(.approaches)){grid-row:span 5}}
+.home-cycle .stage-label{font-size:18px;line-height:1.35;color:var(--violet)}
+.home-cycle .stage h3{line-height:1.4;font-family:inherit;font-weight:700;font-size:17px;letter-spacing:0;margin:17px 0 6px}
+.home-cycle .stage ul{font-size:16px;padding-left:1.15em;line-height:1.5;margin:0 0 17px}
+.home-cycle .stage li+li{margin-top:4px}
+.home-cycle .stage li::marker{color:var(--violet)}
+.home-cycle .stage-projects small{display:inline-block;font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.home-cycle .stage-projects a{font-weight:600}
+.home-cycle .stage .btn{font-size:15px;padding:10px 14px}
+@media(min-width:901px){.home-cycle .cycle-art{align-self:start;margin-top:70px}}
